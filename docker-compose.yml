@@ -1,9 +1,11 @@
 services:
-  libraryapp:  
+  libraryapp:
     image: gnavneetsai41/myapp
     ports:
-      - "9080:8080"   
-  db: 
+      - "9080:8080"
+
+  db:
     image: mysql:8.0
-    ports:
-      - "3306:3306"
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: example
